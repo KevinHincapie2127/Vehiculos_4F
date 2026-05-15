@@ -1,0 +1,6 @@
+@Api.Vehiculo.Api.KH_HostAddress = http://localhost:5156
+
+GET {{Api.Vehiculo.Api.KH_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

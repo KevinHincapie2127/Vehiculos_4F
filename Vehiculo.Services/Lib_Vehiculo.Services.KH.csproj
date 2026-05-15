@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vehiculo.Data\Lib_Vehiculo.Data.KH.csproj" />
+    <ProjectReference Include="..\Vehiculo.Domain\Lib_Vehiculo.Domain.KH.csproj" />
+  </ItemGroup>
+
+</Project>

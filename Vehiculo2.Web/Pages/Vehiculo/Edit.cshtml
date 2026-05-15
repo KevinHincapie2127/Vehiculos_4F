@@ -1,0 +1,50 @@
+﻿@page
+@model Vehiculo2.Web.Pages.Vehiculo.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Vehiculos</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Vehiculos.Id" />
+            <div class="form-group">
+                <label asp-for="Vehiculos.Marca" class="control-label"></label>
+                <input asp-for="Vehiculos.Marca" class="form-control" />
+                <span asp-validation-for="Vehiculos.Marca" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Vehiculos.Modelo" class="control-label"></label>
+                <input asp-for="Vehiculos.Modelo" class="form-control" />
+                <span asp-validation-for="Vehiculos.Modelo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Vehiculos.Año" class="control-label"></label>
+                <input asp-for="Vehiculos.Año" class="form-control" />
+                <span asp-validation-for="Vehiculos.Año" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Vehiculos.Color" class="control-label"></label>
+                <input asp-for="Vehiculos.Color" class="form-control" />
+                <span asp-validation-for="Vehiculos.Color" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

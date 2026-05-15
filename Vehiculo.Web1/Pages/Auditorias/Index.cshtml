@@ -1,0 +1,60 @@
+﻿@page
+@model ApiRazor.Vehiculo.Web1.KH.Pages.Auditorias.IndexModel
+
+@{
+    ViewData["Title"] = "Auditoría";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow border-0 rounded-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between mb-4">
+
+                <h2 class="fw-bold">
+                    Historial de Auditoría
+                </h2>
+
+            </div>
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Tabla</th>
+                        <th>Acción</th>
+                        <th>Descripción</th>
+                        <th>Fecha</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.Auditorias)
+                    {
+                        <tr>
+
+                            <td>@item.Tabla</td>
+
+                            <td>@item.Accion</td>
+
+                            <td>@item.Descripcion</td>
+
+                            <td>@item.Fecha</td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

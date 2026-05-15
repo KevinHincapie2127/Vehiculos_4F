@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Vehiculo.Api/Api.Vehiculo.Api.KH.csproj" />
+  <Project Path="Vehiculo.Data/Lib_Vehiculo.Data.KH.csproj" />
+  <Project Path="Vehiculo.Domain/Lib_Vehiculo.Domain.KH.csproj" />
+  <Project Path="Vehiculo.Services/Lib_Vehiculo.Services.KH.csproj" />
+  <Project Path="Vehiculo.Web1/ApiRazor.Vehiculo.Web1.KH.csproj" />
+</Solution>

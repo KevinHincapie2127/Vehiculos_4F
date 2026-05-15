@@ -1,0 +1,49 @@
+﻿@page
+@model ApiRazor.Vehiculo.Web1.KH.Pages.VehiculosCRUD.IndexModel
+
+@{
+    ViewData["Title"] = "Vehículos";
+}
+
+<h1>Vehículos</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Crear nuevo</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Año</th>
+            <th>Color</th>
+            <th>Tipo</th>
+            <th>Precio</th>
+            <th>Descuento</th>
+            <th>Precio Final</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.Vehiculos)
+        {
+            <tr>
+                <td>@item.Marca</td>
+                <td>@item.Modelo</td>
+                <td>@item.Año</td>
+                <td>@item.Color</td>
+                <td>@item.Tipo?.Nombre</td>
+                <td>@item.Precio.ToString("C")</td>
+                <td>@item.Descuento.ToString("P1")</td>
+                <td>@item.PrecioFinal.ToString("C")</td>
+                <td>
+                    <a asp-page="./Edit" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-page="./Details" asp-route-id="@item.Id">Detalle</a> |
+                    <a asp-page="./Delete" asp-route-id="@item.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

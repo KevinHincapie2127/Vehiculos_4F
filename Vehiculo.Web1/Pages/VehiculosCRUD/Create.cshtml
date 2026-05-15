@@ -1,0 +1,85 @@
+﻿@page
+@model ApiRazor.Vehiculo.Web1.KH.Pages.VehiculosCRUD.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Crear Vehículo</h1>
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Vehiculos.Marca"></label>
+        <input asp-for="Vehiculos.Marca" class="form-control" />
+        <span asp-validation-for="Vehiculos.Marca" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Vehiculos.Modelo"></label>
+        <input asp-for="Vehiculos.Modelo" class="form-control" />
+        <span asp-validation-for="Vehiculos.Modelo" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Vehiculos.Año"></label>
+        <input asp-for="Vehiculos.Año" class="form-control" />
+        <span asp-validation-for="Vehiculos.Año" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Vehiculos.Color"></label>
+        <input asp-for="Vehiculos.Color" class="form-control" />
+        <span asp-validation-for="Vehiculos.Color" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Vehiculos.Precio"></label>
+        <input asp-for="Vehiculos.Precio" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Vehiculos.Precio" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Vehiculos.PersonaId"></label>
+        <select asp-for="Vehiculos.PersonaId"
+                class="form-control"
+                asp-items="ViewBag.PersonaId">
+        </select>
+        <span asp-validation-for="Vehiculos.PersonaId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Vehiculos.TipoId"></label>
+        <select asp-for="Vehiculos.TipoId"
+                class="form-control"
+                asp-items="ViewBag.TipoId">
+        </select>
+        <span asp-validation-for="Vehiculos.TipoId" class="text-danger"></span>
+    </div>
+
+    @if (Model.DescuentoCalculado.HasValue)
+    {
+        <div class="alert alert-info mt-3">
+            <strong>Descuento:</strong> @Model.DescuentoCalculado.Value.ToString("P1") <br />
+            <strong>Precio final:</strong> @Model.PrecioFinalCalculado.Value.ToString("C")
+        </div>
+    }
+
+    <br />
+
+    <button type="submit" asp-page-handler="Calcular" class="btn btn-secondary">
+        Calcular descuento
+    </button>
+
+    <button type="submit" class="btn btn-primary">
+        Guardar
+    </button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
